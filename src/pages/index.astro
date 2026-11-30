@@ -71,11 +71,9 @@ const builtISO = now.toISOString().slice(0, 10);
 		:root {
 			color-scheme: light dark;
 
-			/* The wall the signs are mounted on */
 			--wall: light-dark(#e4e4df, #1b1d21);
 			--wall-text: light-dark(#3b3b38, #a9acb2);
 
-			/* Sign colours (these stay the same in light and dark mode) */
 			--blue: #0059a6;
 			--black: #131313;
 			--white: #ffffff;
@@ -86,7 +84,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			--grey: #5a5a5a;
 			--line: #d6d6d1;
 
-			/* Rail Alphabet 2 first, if you ever self-host it, then close lookalikes */
 			--sans: "Rail Alphabet 2", "Rail Alphabet", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
 			--dots: 'Doto', ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 		}
@@ -104,12 +101,11 @@ const builtISO = now.toISOString().slice(0, 10);
 			color: var(--wall-text);
 			font-family: var(--sans);
 			line-height: 1.55;
-			overflow-x: clip;   /* backstop only; the real causes are fixed below */
+			overflow-x: clip;
 		}
 
 		:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
-		/* ---------- Signs ---------- */
 		.sign {
 			--bg: var(--black);
 			--fg: var(--white);
@@ -127,8 +123,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			display: none;
 		}
 
-		/* The thin keyline just inside the edge, with a concentric corner radius
-		   so it follows the sign's rounded corners cleanly */
 		.sign::before {
 			content: "";
 			position: absolute;
@@ -151,10 +145,10 @@ const builtISO = now.toISOString().slice(0, 10);
 			gap: clamp(0.75rem, 1.6vw, 1.25rem);
 		}
 
-		/* ---------- OS Explorer map-sheet nameplate ---------- */
+		/* ---------- OS map name thingy ---------- */
 		.cartouche {
 			--bg: #f6f1dc;
-			--fg: #f08a00;               /* Explorer orange keyline */
+			--fg: #f08a00;
 			--ink: #1a1a1a;
 			--os-blue: #2a6db0;
 			display: grid;
@@ -163,7 +157,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			align-items: end;
 			padding-top: calc(1.7rem + clamp(1.25rem, 3vw, 2rem));
 			color: var(--ink);
-			/* hill contours under a 1 km blue grid */
 			background-image:
 				repeating-radial-gradient(circle at 88% 130%, transparent 0 0.9rem, rgba(176, 98, 40, 0.3) 0.9rem calc(0.9rem + 1px)),
 				repeating-radial-gradient(circle at 6% -30%, transparent 0 1.3rem, rgba(176, 98, 40, 0.22) 1.3rem calc(1.3rem + 1px)),
@@ -225,10 +218,9 @@ const builtISO = now.toISOString().slice(0, 10);
 		.key li { display: grid; grid-template-columns: 2.4rem auto; gap: 0.7rem; align-items: center; margin: 0.4rem 0 0; }
 		.key svg { height: 0.9rem; width: auto; color: var(--os-blue); justify-self: center; }
 		.key-path { height: 3px; background: repeating-linear-gradient(90deg, #2e9a43 0 0.35rem, transparent 0.35rem 0.6rem); }
-		/* Whimsical footpath: green dots orbiting the sheet. Non-scaling strokes keep the dots round at any width */
-		/* Footpath: dark-green dashes like the key, one straight run with a loop-de-loop */
-		.cartouche { overflow: hidden; }   /* clips the footpath and rail to the sheet */
-		.cartouche > div:not(.cartouche-head) { position: relative; }   /* text and key sit above the footpath */
+		/* Whimsical footpath */
+		.cartouche { overflow: hidden; }
+		.cartouche > div:not(.cartouche-head) { position: relative; }
 
 		.footpath {
 			position: absolute;
@@ -240,7 +232,7 @@ const builtISO = now.toISOString().slice(0, 10);
 			align-items: flex-end;
 			pointer-events: none;
 		}
-		.fp-curves { flex: 2 1 0; min-width: 0; height: 72px; }   /* first two thirds */
+		.fp-curves { flex: 2 1 0; min-width: 0; height: 72px; }
 		.fp-loop   { flex: none; width: 90px; height: 72px; overflow: visible; }
 		.fp-line   { flex: 1 1 0; height: 4px; background: repeating-linear-gradient(90deg, #1f6f31 0 12px, transparent 12px 17px); }
 		.fp-curves path, .fp-loop path { fill: none; stroke: #1f6f31; stroke-width: 4; stroke-dasharray: 12 5; }
@@ -249,7 +241,7 @@ const builtISO = now.toISOString().slice(0, 10);
 		/* ---------- Departure board ---------- */
 		.board {
 			--bg: #050505;
-			--fg: #3a3a3a;               /* subtle grey bezel line */
+			--fg: #3a3a3a;
 			color: var(--amber);
 			font-family: var(--dots);
 			font-variation-settings: "ROND" 100;
@@ -355,14 +347,12 @@ const builtISO = now.toISOString().slice(0, 10);
 			transition: transform 0.15s ease;
 		}
 
-		/* hover inverts the sign: white background, black text and keyline */
 		.platform-sign:focus-visible {
 			--bg: light-dark(var(--black), var(--white));
 			--fg: light-dark(var(--white), var(--black));
 		}
 		.platform-sign:focus-visible .platform-arrow { transform: translateY(0.3rem); }
 
-		/* only on devices that can really hover, so touch screens don't get a stuck hover state */
 		@media (hover: hover) {
 			.platform-sign:hover {
 				--bg: light-dark(var(--black), var(--white));
@@ -371,9 +361,8 @@ const builtISO = now.toISOString().slice(0, 10);
 			.platform-sign:hover .platform-arrow { transform: translateY(0.3rem); }
 		}
 
-		/* Patina: grime, speckle, scratches and rain streaks */
 		.platform-sign {
-			--wear: color-mix(in srgb, var(--fg) 22%, transparent);   /* dirt and scuffs */
+			--wear: color-mix(in srgb, var(--fg) 22%, transparent);
 			--wear-soft: color-mix(in srgb, var(--fg) 10%, transparent);
 		}
 
@@ -436,7 +425,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			padding: 1rem 0 0;
 		}
 
-		/* Shared: a tri-folded paper leaflet */
 		.leaflet {
 			--paper: #fbf9f3;
 			--accent: var(--blue);
@@ -449,7 +437,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 10px 22px rgba(0, 0, 0, 0.2);
 		}
 
-		/* the two fold creases */
 		.leaflet::after {
 			content: "";
 			position: absolute;
@@ -503,7 +490,7 @@ const builtISO = now.toISOString().slice(0, 10);
 		}
 		.skills p { margin: 0; font-size: 0.95rem; line-height: 1.9; }
 
-		/* 2. Projects: bright blue with diagonal red/white bands, Network SouthEast style */
+		/* 2. Projects: bright blue with diagonal red/white bands, GBR */
 		.leaflet--projects { --accent: #1c5bb5; }
 		.leaflet--projects .leaflet-head {
 			color: #fff;
@@ -669,7 +656,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			line-height: 1.45;
 			box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15), 0 8px 14px rgba(0, 0, 0, 0.25);
 		}
-		/* the sticky strip at the top of the pad */
 		.postit::before {
 			content: "";
 			position: absolute;
@@ -707,7 +693,6 @@ const builtISO = now.toISOString().slice(0, 10);
 		}
 
 		@media (max-width: 520px) {
-			/* departure board */
 			.cis-board { font-size: 0.85rem; }
 			.cis-row { align-items: flex-start; }
 			.cis-rank { width: 2.2em; }
@@ -716,7 +701,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			.cis-status { width: 5.8em; }
 			.cis-dest { padding-left: 0.5em; white-space: normal; line-height: 1.15; }
 
-			/* leaflets */
 			.leaflet { margin-bottom: 1.75rem; }
 			.leaflet-head { padding: 1.25rem 1.1rem 2rem; }
 			.leaflet--about .leaflet-head { padding-bottom: 3rem; }
@@ -728,12 +712,10 @@ const builtISO = now.toISOString().slice(0, 10);
 			.project { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 0.75rem; }
 			.project::before { width: 2.2rem; height: 2.2rem; font-size: 1.2rem; }
 
-			/* photos: two columns instead of one very tall column */
 			.gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
 			.gallery figcaption { padding: 0.35rem 0.5rem; font-size: 0.75rem; }
 			.sticker { width: 3.4rem; height: 3.4rem; font-size: 0.85rem; right: 0.9rem; }
 
-			/* contact */
 			.coupon { padding: 1.4rem 1rem 0.5rem; }
 			.coupon li { flex-direction: column; gap: 0.1rem; }
 			.coupon span { flex: none; }
