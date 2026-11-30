@@ -99,7 +99,7 @@ const builtISO = now.toISOString().slice(0, 10);
 			margin: 0;
 			background: var(--wall);
 			color: var(--wall-text);
-			font-family: var(--sans);
+			font-family: var(--sans),serif;
 			line-height: 1.55;
 			overflow-x: clip;
 		}
@@ -243,7 +243,7 @@ const builtISO = now.toISOString().slice(0, 10);
 			--bg: #050505;
 			--fg: #3a3a3a;
 			color: var(--amber);
-			font-family: var(--dots);
+			font-family: var(--dots),serif;
 			font-variation-settings: "ROND" 100;
 			font-weight: 500;
 			letter-spacing: 0.05em;
@@ -251,7 +251,7 @@ const builtISO = now.toISOString().slice(0, 10);
 
 		.board-title {
 			margin: 0 0 0.9rem;
-			font-family: var(--sans);
+			font-family: var(--sans),serif;
 			font-size: 0.95rem;
 			font-weight: 700;
 			letter-spacing: 0;
@@ -319,7 +319,7 @@ const builtISO = now.toISOString().slice(0, 10);
 
 		.board-note {
 			margin: 1.1rem 0 0;
-			font-family: var(--sans);
+			font-family: var(--sans),serif;
 			font-size: 0.85rem;
 			font-weight: 400;
 			letter-spacing: 0;
@@ -845,7 +845,7 @@ const builtISO = now.toISOString().slice(0, 10);
 		<div class="leaflet-body">
 			<p>Lovingly dithered for your enjoyment</p>
 			<ul class="gallery">
-				{photos.map((photo, i) => (
+				{photos.map((photo) => (
 					<li>
 						<figure>
 							<Image
