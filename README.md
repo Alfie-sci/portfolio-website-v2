@@ -9,6 +9,9 @@ Hosted at https://alfieralls.com/
 This website is hosted and managed by Cloudflare workers & pages. Which is free and I am eternally grateful for that fact.
 
 ## To-Dos
+- A blog section
+- More indie web thingymabobs
+- RSS feed
 
 ## Licensing
 The source code of this project is licensed under the MIT License — see LICENSE for details.

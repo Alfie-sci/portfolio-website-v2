@@ -26,7 +26,7 @@ const projects = [
 		name: "Portfolio v2",
 		href: "https://github.com/Alfie-Sci/portfolio-website",
 		stack: "Astro, CSS, Cloudflare Pages",
-		text: "This website. Built with semantic HTML and CSS and no client-side JavaScript, partly for fast loads and partly as a challenge to myself.",
+		text: "This website. Built with semantic HTML and CSS and no client-side JavaScript, partly for fast loads and partly as a challenge to myself. Themed after British Rail's ever changing design patterns over its existence, with elements of the indie web slowly starting to creep in as I take inspiration from other people's amazing websites",
 		link: { href: "https://alfieralls.com", label: "alfieralls.com" },
 	},
 	{
@@ -67,6 +67,7 @@ const builtISO = now.toISOString().slice(0, 10);
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300;400;500;700&display=swap">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300;400;500;700&family=Space+Mono:wght@400;700&&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100">
 	<style is:global>
 		:root {
 			color-scheme: light dark;
@@ -86,6 +87,7 @@ const builtISO = now.toISOString().slice(0, 10);
 
 			--sans: "Rail Alphabet 2", "Rail Alphabet", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
 			--dots: 'Doto', ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+			--serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
 		}
 
 		* { box-sizing: border-box; }
@@ -463,6 +465,7 @@ const builtISO = now.toISOString().slice(0, 10);
 
 		.leaflet-body { padding: 1.75rem; }
 		.leaflet-body > :last-child { margin-bottom: 0; }
+		.leaflet-body p { font-family: var(--serif),serif; font-size: 1.12rem; line-height: 1.6; }
 
 		.leaflet p { margin: 0 0 1rem; font-size: 1.05rem; }
 		.leaflet a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
@@ -480,7 +483,6 @@ const builtISO = now.toISOString().slice(0, 10);
 			height: 1.6rem;
 			background: linear-gradient(#d0202b 0 38%, transparent 38% 55%, #fff 55% 88%, transparent 88%);
 		}
-		.leaflet--about .leaflet-body > p:first-child { font-size: 1.35rem; font-weight: 700; line-height: 1.35; }
 
 		.skills {
 			margin-top: 1.5rem;
@@ -741,7 +743,7 @@ const builtISO = now.toISOString().slice(0, 10);
 			<svg class="fp-loop" viewBox="0 0 90 72"><path d="M0 70 C26 70 52 66 56 44 C60 20 30 14 26 36 C22 60 58 70 90 70"/></svg>
 			<span class="fp-line"></span>
 		</span>
-				<div class="cartouche-head" aria-hidden="true"><span>Explorer &middot; 1:25 000</span><span>SD 48 58</span></div>
+				<div class="cartouche-head" aria-hidden="true"><span>Explorer &middot; Welcome to my website! &middot; 1:25 000</span><span>SD 48 58</span></div>
 				<div>
 					<h1>Alfie Ralls<svg class="trig" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1.5 22.5 20.5H1.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="14" r="2" fill="currentColor"/></svg></h1>
 				</div>
@@ -804,10 +806,10 @@ const builtISO = now.toISOString().slice(0, 10);
 			<h2>About</h2>
 		</header>
 		<div class="leaflet-body">
-			<p>Hi! I'm Alfie. I'm a Computer Science student at Lancaster University, and Engineering Manager at Bailrigg FM.</p>
-			<p><a href="https://www.bailriggfm.co.uk" target="_blank" rel="noopener noreferrer">95.3 Bailrigg FM</a>, is Lancaster's student radio station. It is here where I look after the servers and technical equipment that keep us on air. It's a lot of responsibility, but very rewarding.</p>
+			<p>I'm Alfie <br> Computer Science student at Lancaster University, and Engineering Manager at Bailrigg FM. <br>Thank you for visiting my website :)</p>
+			<p><a href="https://www.bailriggfm.co.uk" target="_blank" rel="noopener noreferrer">95.3 Bailrigg FM</a>, is Lancaster's student radio station. It is here where I look after the servers and technical equipment that keep us on air. It's a lot of responsibility, often stressful and scary, but very rewarding.</p>
 			<p>Over the summer I did a placement with Network Rail in the Engineering and Asset Management team in Scotland. I sat in on meetings well beyond that remit, including one with contractors on an electrification project, which gave me a broad view of how the UK's railways are managed, maintained and upgraded.</p>
-			<p>Right now I'm working through second-year coursework, with this website, Bailrigg FM and other projects on the side.</p>
+			<p>Right now I'm working through second-year coursework. Enjoying messing with this website, Bailrigg FM and other projects on the side.</p>
 
 			<div class="skills">
 				<p><strong>Languages:</strong> Python, Java, C/C++, Bash, HTML/CSS, SQL<br>
@@ -884,7 +886,9 @@ const builtISO = now.toISOString().slice(0, 10);
 
 <footer>
 	<div class="hazard" aria-hidden="true"></div>
-	<p>This website does not use JavaScript. <br> Made with love.</p>
+	<p>Check out <a>https://ben0x00.com</a><br>
+		This website does not use JavaScript. <br>
+		Made with love.</p>
 </footer>
 
 </body>
