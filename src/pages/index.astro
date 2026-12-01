@@ -256,7 +256,7 @@ const photos = [
 	.about-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 	#portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 	#portrait p { margin-top: 0.8rem; }
-	.box { background: var(--panel); border: 2px solid var(--accent); }
+	.box { min-width: 0; background: var(--panel); border: 2px solid var(--accent); overflow-wrap: anywhere; }
 	.box h2 { margin: 0; padding: 0.3rem 0.7rem; background: var(--bar-b); border-bottom: 2px solid var(--accent); font: 700 0.8rem "Space Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #e8e8e8; }
 	.box > div { padding: 0.8rem 0.9rem; }
 	.box p { margin: 0 0 0.8rem; } .box p:last-child { margin-bottom: 0; }
@@ -309,7 +309,6 @@ const photos = [
 	footer { margin-top: 1.4rem; padding: 0.8rem 1rem; text-align: center; border: 2px solid var(--accent); background: var(--panel); font: 400 0.75rem/1.8 "Space Mono", monospace; color: var(--dim); }
 	footer b { color: var(--glow); }
 
-	@media (max-width: 700px) { .grid, .about-row { grid-template-columns: 1fr; } }
 	@media (prefers-reduced-motion: reduce) { .caret, .waveform span { animation: none; } html { scroll-behavior: auto; } }
 
 	/* ---------- Departure board ---------- */
@@ -397,6 +396,17 @@ const photos = [
 		font-weight: 400;
 		letter-spacing: 0;
 		color: #8a8a8a;
+	}
+
+	@media (max-width: 700px) {
+		.grid, .about-row { grid-template-columns: minmax(0, 1fr); }
+		#portrait img { max-width: 18rem; }
+		.cis-board { font-size: 1rem; }
+		.cis-row { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); }
+		.cis-rank, .cis-time, .cis-plat, .cis-status { width: auto; }
+		.cis-rank, .cis-time, .cis-plat { margin-right: 0.6em; }
+		.cis-dest { grid-column: 1 / -1; grid-row: 2; padding-left: 0; }
+		.cis-status { grid-column: 4; grid-row: 1; }
 	}
 
 </style>
