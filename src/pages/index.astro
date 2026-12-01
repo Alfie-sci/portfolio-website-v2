@@ -1,14 +1,33 @@
 ---
-import { Image } from 'astro:assets';
+// Edit this string whenever you redeploy; the date below is the build date.
+const status = "Making this website";
 
-import photo1 from '../assets/gallery/photo1.png';
-import photo2 from '../assets/gallery/photo2.png';
-import photo3 from '../assets/gallery/photo3.png';
-import photo4 from '../assets/gallery/photo4.png';
-import photo5 from '../assets/gallery/photo5.png';
-import photo6 from '../assets/gallery/photo6.png';
-import photo8 from '../assets/gallery/photo8.png';
-import photo9 from '../assets/gallery/photo9.png';
+const built = new Date();
+const revised = built.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const revisedISO = built.toISOString().slice(0, 10);
+const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+// Dithered background: drop your image in src/assets/ and change this one filename.
+import bgImage from '../assets/bg-dithered.png';
+import profileImage from '../assets/me-dithered.png';
+import Navigation from '../components/Navigation.astro';
+import '../components/background.css';
+
+// Changelog: add new entries to the TOP. Dates are YYYY-MM-DD.
+const changelog = [
+	{ date: "2026-12-01", note: "Added a links page, and a sitemap page"},
+	{ date: "2026-12-01", note: "Added a changelog, a blog link and a dithered background" },
+	{ date: "2026-12-01", note: "Completely redesigned website"}
+];
+
+import photo1 from '../assets/gallery/photo1.jpeg';
+import photo2 from '../assets/gallery/photo2.jpeg';
+import photo3 from '../assets/gallery/photo3.jpeg';
+import photo4 from '../assets/gallery/photo4.jpeg';
+import photo5 from '../assets/gallery/photo5.jpeg';
+import photo6 from '../assets/gallery/photo6.jpeg';
+import photo8 from '../assets/gallery/photo8.jpeg';
+import photo9 from '../assets/gallery/photo9.jpeg';
 
 const photos = [
 	{ title: "Engineering Two", asset: photo1 },
@@ -21,875 +40,363 @@ const photos = [
 	{ title: "Lane 3", asset: photo9 },
 ];
 
-const projects = [
-	{
-		name: "Portfolio v2",
-		href: "https://github.com/Alfie-Sci/portfolio-website",
-		stack: "Astro, CSS, Cloudflare Pages",
-		text: "This website. Built with semantic HTML and CSS and no client-side JavaScript, partly for fast loads and partly as a challenge to myself. Themed after British Rail's ever changing design patterns over its existence, with elements of the indie web slowly starting to creep in as I take inspiration from other people's amazing websites",
-		link: { href: "https://alfieralls.com", label: "alfieralls.com" },
-	},
-	{
-		name: "RailGraph UK",
-		href: "https://github.com/Alfie-Sci/RailGraph",
-		stack: "React, deck.gl, OpenStreetMap",
-		text: "An open-source interactive map of how the UK railway network has changed over time, with a timeline scroller. Currently focused on Yorkshire's closed branch lines. The data is messy and needs lots of manual review, but the result is worth it.",
-		link: { href: "https://railgraph.co.uk", label: "railgraph.co.uk" },
-	},
-	{
-		name: "Pi Departure Board",
-		stack: "Raspberry Pi Zero W, Python, Bash",
-		text: "A planned hardware display that pulls live train movements for a chosen location from the Realtime Trains API. Waiting for hardware prices to settle before buying the parts.",
-	},
-	{
-		name: "Optiplex Homelab",
-		stack: "Proxmox, Docker, Samba",
-		text: "A legacy Dell Optiplex running Proxmox and an Ubuntu VM with Nextcloud, Immich and Pi-hole, plus Portainer and Uptime Kuma to keep an eye on things.",
-	},
-];
-
-const status = "Currently listening to Motherboard by Daft Punk while doing coursework :)";
-const now = new Date();
-const built = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const builtISO = now.toISOString().slice(0, 10);
 ---
 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Alfie Ralls: Computer Science student, tinkerer, railway enthusiast.">
-	<meta name="theme-color" content="#0059a6">
-	<title>Alfie Ralls</title>
-	<link rel="icon" type="image/png" href="/favicon.png" />
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Alfie Ralls Homepage</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300;400;500;700&display=swap">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300;400;500;700&family=Space+Mono:wght@400;700&&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100">
-	<style is:global>
-		:root {
-			color-scheme: light dark;
-
-			--wall: light-dark(#e4e4df, #1b1d21);
-			--wall-text: light-dark(#3b3b38, #a9acb2);
-
-			--blue: #0059a6;
-			--black: #131313;
-			--white: #ffffff;
-			--yellow: #ffd100;
-			--amber: #ffaa00;
-			--amber-dim: #cc8800;
-			--green: #00ff00;
-			--grey: #5a5a5a;
-			--line: #d6d6d1;
-
-			--sans: "Rail Alphabet 2", "Rail Alphabet", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
-			--dots: 'Doto', ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-			--serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-		}
-
-		* { box-sizing: border-box; }
-		html {
-			scroll-behavior: smooth;
-			-webkit-text-size-adjust: 100%;
-			text-size-adjust: 100%;
-		}
-
-		body {
-			margin: 0;
-			background: var(--wall);
-			color: var(--wall-text);
-			font-family: var(--sans),serif;
-			line-height: 1.55;
-			overflow-x: clip;
-		}
-
-		:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-
-		.sign {
-			--bg: var(--black);
-			--fg: var(--white);
-			--radius: 1rem;
-			--inset: 0.4rem;
-			position: relative;
-			background: var(--bg);
-			color: var(--fg);
-			border-radius: var(--radius);
-			padding: clamp(1.25rem, 3vw, 2rem);
-			box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-		}
-
-		.platform-sign::before {
-			display: none;
-		}
-
-		.sign::before {
-			content: "";
-			position: absolute;
-			inset: var(--inset);
-			border: 3px solid var(--fg);
-			border-radius: calc(var(--radius) - var(--inset));
-			pointer-events: none;
-		}
-
-
-
-		/* ---------- Landing page ---------- */
-		.hero {
-			width: min(72rem, calc(100% - 2rem));
-			min-height: 100svh;
-			margin: 0 auto;
-			padding: clamp(1rem, 3vw, 2.5rem) 0;
-			display: grid;
-			align-content: center;
-			gap: clamp(0.75rem, 1.6vw, 1.25rem);
-		}
-
-		/* ---------- OS map name thingy ---------- */
-		.cartouche {
-			--bg: #f6f1dc;
-			--fg: #f08a00;
-			--ink: #1a1a1a;
-			--os-blue: #2a6db0;
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
-			gap: 1.5rem 2rem;
-			align-items: end;
-			padding-top: calc(1.7rem + clamp(1.25rem, 3vw, 2rem));
-			color: var(--ink);
-			background-image:
-				repeating-radial-gradient(circle at 88% 130%, transparent 0 0.9rem, rgba(176, 98, 40, 0.3) 0.9rem calc(0.9rem + 1px)),
-				repeating-radial-gradient(circle at 6% -30%, transparent 0 1.3rem, rgba(176, 98, 40, 0.22) 1.3rem calc(1.3rem + 1px)),
-				linear-gradient(90deg, rgba(42, 109, 176, 0.35) 1px, transparent 1px),
-				linear-gradient(rgba(42, 109, 176, 0.35) 1px, transparent 1px);
-			background-size: auto, auto, 4rem 4rem, 4rem 4rem;
-		}
-
-		.cartouche-head {
-			position: absolute;
-			top: calc(var(--inset) + 3px);
-			left: calc(var(--inset) + 3px);
-			right: calc(var(--inset) + 3px);
-			height: 1.7rem;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			padding: 0 1rem;
-			border-radius: calc(var(--radius) - var(--inset) - 3px) calc(var(--radius) - var(--inset) - 3px) 0 0;
-			background: var(--fg);
-			color: #fff;
-			font-size: 0.72rem;
-			font-weight: 700;
-			letter-spacing: 0.2em;
-			text-transform: uppercase;
-		}
-
-		.cartouche h1 {
-			margin: 0;
-			font-size: clamp(2.6rem, 8.5vw, 6.5rem);
-			font-weight: 700;
-			letter-spacing: -0.035em;
-			line-height: 0.95;
-			text-shadow: 0 0 0.2em var(--bg), 0 0 0.4em var(--bg);
-		}
-		.trig {
-			height: 0.5em;
-			width: auto;
-			margin-left: 0.12em;
-			color: var(--os-blue);
-			filter: drop-shadow(0 0 0.2em var(--bg)) drop-shadow(0 0 0.4em var(--bg)) drop-shadow(0 0 0.1em var(--bg));
-		}
-
-		.cartouche p {
-			margin: 0.7rem 0 0;
-			font-size: clamp(1rem, 2.4vw, 1.55rem);
-			text-shadow: 0 0 0.3em var(--bg), 0 0 0.6em var(--bg);
-		}
-
-		/* The key */
-		.key {
-			padding: 0.7rem 0.9rem;
-			background: rgba(255, 255, 255, 0.88);
-			border: 3px solid var(--ink);
-			font-size: 1.0rem;
-		}
-		.key-title { margin: 0 0 0.4rem; font-size: 0.3rem; font-weight: 500; letter-spacing: 0.0em; text-shadow: none; }
-		.key ul { margin: 0; padding: 0; list-style: none; }
-		.key li { display: grid; grid-template-columns: 2.4rem auto; gap: 0.7rem; align-items: center; margin: 0.4rem 0 0; }
-		.key svg { height: 0.9rem; width: auto; color: var(--os-blue); justify-self: center; }
-		.key-path { height: 3px; background: repeating-linear-gradient(90deg, #2e9a43 0 0.35rem, transparent 0.35rem 0.6rem); }
-		/* Whimsical footpath */
-		.cartouche { overflow: hidden; }
-		.cartouche > div:not(.cartouche-head) { position: relative; }
-
-		.footpath {
-			position: absolute;
-			left: 0;
-			right: 0;
-			top: 45%;
-			height: 72px;
-			display: flex;
-			align-items: flex-end;
-			pointer-events: none;
-		}
-		.fp-curves { flex: 2 1 0; min-width: 0; height: 72px; }
-		.fp-loop   { flex: none; width: 90px; height: 72px; overflow: visible; }
-		.fp-line   { flex: 1 1 0; height: 4px; background: repeating-linear-gradient(90deg, #1f6f31 0 12px, transparent 12px 17px); }
-		.fp-curves path, .fp-loop path { fill: none; stroke: #1f6f31; stroke-width: 4; stroke-dasharray: 12 5; }
-		.fp-curves path { vector-effect: non-scaling-stroke; }   /* keeps the dashes the same size as the line stretches */
-
-		/* ---------- Departure board ---------- */
-		.board {
-			--bg: #050505;
-			--fg: #3a3a3a;
-			color: var(--amber);
-			font-family: var(--dots),serif;
-			font-variation-settings: "ROND" 100;
-			font-weight: 500;
-			letter-spacing: 0.05em;
-		}
-
-		.board-title {
-			margin: 0 0 0.9rem;
-			font-family: var(--sans),serif;
-			font-size: 0.95rem;
-			font-weight: 700;
-			letter-spacing: 0;
-			color: var(--white);
-		}
-
-		.cis-board { font-size: clamp(1.05rem, 2.5vw, 1.9rem); }
-
-		.cis-on-time { color: var(--green); text-shadow: 0 0 5px rgba(0, 255, 0, 0.4); }
-
-		.cis-row {
-			display: flex;
-			justify-content: flex-start;
-			text-shadow: 0 0 1px rgba(255, 170, 0, 0.5);
-		}
-
-		.cis-colon {
-			color: transparent;
-			text-shadow: none;
-			position: relative;
-			display: inline-block;
-			width: 0.5em;
-		}
-		.cis-colon::after {
-			content: ""; position: absolute; left: 40%; top: 35%;
-			transform: translateX(-50%); width: 2px; height: 2px;
-			background-color: var(--amber); box-shadow: 0 8px 0 var(--amber);
-		}
-
-		.cis-rank   { width: 2.6em; flex: none; }
-		.cis-time   { width: 4em; flex: none; }
-		.cis-plat   { width: 2.4em; flex: none; text-align: center; }
-		.cis-dest   { flex: 1; min-width: 0; padding-left: 0.9em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-		.cis-status { width: 6em; flex: none; text-align: right; white-space: nowrap; }
-
-		.cis-scroll-row {
-			display: flex;
-			font-size: 0.8em;
-			margin-bottom: 0.9em;
-			padding-bottom: 0.6em;
-			background-image: linear-gradient(to right, var(--amber-dim) 1px, transparent 1px);
-			background-size: 2px 1px;
-			background-position: bottom left;
-			background-repeat: repeat-x;
-		}
-		.cis-board > div:last-child { background-image: none; margin-bottom: 0; padding-bottom: 0; }
-
-		.cis-calling-label { white-space: nowrap; margin-right: 1rem; color: var(--amber-dim); }
-		.cis-scroll-container { flex-grow: 1; overflow: hidden; position: relative; container-type: inline-size; }
-		.cis-scroll-text {
-			display: inline-block;
-			white-space: nowrap;
-			animation: cis-scroll linear infinite;
-			will-change: transform;
-			transform: translateZ(0);
-			backface-visibility: hidden;
-		}
-		@keyframes cis-scroll {
-			0%   { transform: translate3d(100cqi, 0, 0); }
-			100% { transform: translate3d(-100%, 0, 0); }
-		}
-
-		.cis-blink { animation: cis-blinker 2s step-start infinite; }
-		@keyframes cis-blinker { 50% { opacity: 0; } }
-
-		.board-note {
-			margin: 1.1rem 0 0;
-			font-family: var(--sans),serif;
-			font-size: 0.85rem;
-			font-weight: 400;
-			letter-spacing: 0;
-			color: #8a8a8a;
-		}
-
-		/* ---------- Platform sign ---------- */
-		.platform-sign {
-			--bg: light-dark(var(--white), var(--black));
-			--fg: light-dark(var(--black), var(--white));
-			justify-self: center;
-			display: flex;
-			align-items: center;
-			gap: 1rem;
-			padding: 0.9rem 1.6rem;
-			text-decoration: none;
-			font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-			font-weight: 700;
-			letter-spacing: -0.01em;
-		}
-
-		.platform-arrow {
-			width: 1.1rem;
-			height: auto;
-			transition: transform 0.15s ease;
-		}
-
-		.platform-sign:focus-visible {
-			--bg: light-dark(var(--black), var(--white));
-			--fg: light-dark(var(--white), var(--black));
-		}
-		.platform-sign:focus-visible .platform-arrow { transform: translateY(0.3rem); }
-
-		@media (hover: hover) {
-			.platform-sign:hover {
-				--bg: light-dark(var(--black), var(--white));
-				--fg: light-dark(var(--white), var(--black));
-			}
-			.platform-sign:hover .platform-arrow { transform: translateY(0.3rem); }
-		}
-
-		.platform-sign {
-			--wear: color-mix(in srgb, var(--fg) 22%, transparent);
-			--wear-soft: color-mix(in srgb, var(--fg) 10%, transparent);
-		}
-
-		.platform-sign::after {
-			content: "";
-			position: absolute;
-			inset: 0;
-			border-radius: inherit;
-			pointer-events: none;
-			background-color: rgba(176, 138, 62, 0.06);
-			background-image:
-				/* rust and paint loss at two corners */
-				radial-gradient(circle at 0 0, rgba(120, 60, 20, 0.35), transparent 1.3rem),
-				radial-gradient(circle at 100% 100%, rgba(120, 60, 20, 0.28), transparent 1.6rem),
-					/* scratches */
-				repeating-linear-gradient(100deg, transparent 0, transparent 41px, var(--wear-soft) 41px, var(--wear-soft) 42px, transparent 42px, transparent 97px),
-				repeating-linear-gradient(78deg, transparent 0, transparent 59px, var(--wear-soft) 59px, var(--wear-soft) 60px, transparent 60px, transparent 131px),
-					/* speckle */
-				radial-gradient(circle, var(--wear) 0.6px, transparent 1px),
-				radial-gradient(circle, var(--wear-soft) 0.7px, transparent 1.2px);
-			background-size:
-				100% 100%,
-				100% 100%,
-				2px 100%,
-				3px 100%,
-				2px 100%,
-				100% 100%,
-				100% 100%,
-				23px 19px,
-				31px 37px;
-			background-position:
-				0 0,
-				0 0,
-				18% 0,
-				61% 0,
-				84% 0,
-				0 0,
-				0 0,
-				0 0,
-				7px 11px;
-			background-repeat:
-				no-repeat,
-				no-repeat,
-				no-repeat,
-				no-repeat,
-				no-repeat,
-				no-repeat,
-				no-repeat,
-				repeat,
-				repeat;
-			box-shadow:
-				inset 0 0 1.4rem var(--wear-soft),
-				inset 0 0 0.5rem rgba(150, 110, 40, 0.18);
-		}
-
-		/* ---------- Leaflets ---------- */
-		main {
-			width: min(52rem, calc(100% - 2rem));
-			margin: 0 auto;
-			padding: 1rem 0 0;
-		}
-
-		.leaflet {
-			--paper: #fbf9f3;
-			--accent: var(--blue);
-			position: relative;
-			background: var(--paper);
-			color: #151515;
-			margin: 0 0 2.25rem;
-			scroll-margin-top: 1rem;
-			overflow: hidden;
-			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 10px 22px rgba(0, 0, 0, 0.2);
-		}
-
-		.leaflet::after {
-			content: "";
-			position: absolute;
-			inset: 0;
-			pointer-events: none;
-			background: linear-gradient(
-				90deg,
-				transparent calc(33.333% - 1px), rgba(0, 0, 0, 0.07) 33.333%, rgba(255, 255, 255, 0.45) calc(33.333% + 1px), transparent calc(33.333% + 3px),
-				transparent calc(66.666% - 1px), rgba(0, 0, 0, 0.07) 66.666%, rgba(255, 255, 255, 0.45) calc(66.666% + 1px), transparent calc(66.666% + 3px)
-			);
-		}
-
-		.leaflet-head { position: relative; padding: 1.5rem 1.75rem 2.4rem; }
-
-		.leaflet-head .eyebrow { margin: 0 0 0.4rem; font-size: 1rem; font-weight: 400; }
-
-		.leaflet-head h2 {
-			margin: 0;
-			font-size: clamp(2.4rem, 7vw, 4rem);
-			font-weight: 700;
-			letter-spacing: -0.035em;
-			line-height: 0.95;
-		}
-
-		.leaflet-body { padding: 1.75rem; }
-		.leaflet-body > :last-child { margin-bottom: 0; }
-		.leaflet-body p { font-family: var(--serif),serif; font-size: 1.12rem; line-height: 1.6; }
-
-		.leaflet p { margin: 0 0 1rem; font-size: 1.05rem; }
-		.leaflet a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
-		.leaflet a:hover { color: #151515; }
-
-		/* 1. About: grey enamel and red/white stripes, InterCity style */
-		.leaflet--about { --accent: #d0202b; }
-		.leaflet--about .leaflet-head { background: #474c51; color: #fff; padding-bottom: 3.4rem; }
-		.leaflet--about .leaflet-head::after {
-			content: "";
-			position: absolute;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			height: 1.6rem;
-			background: linear-gradient(#d0202b 0 38%, transparent 38% 55%, #fff 55% 88%, transparent 88%);
-		}
-
-		.skills {
-			margin-top: 1.5rem;
-			padding: 1rem 1.25rem;
-			background: #ecebe5;
-			border-left: 0.4rem solid var(--accent);
-		}
-		.skills p { margin: 0; font-size: 0.95rem; line-height: 1.9; }
-
-		/* 2. Projects: bright blue with diagonal red/white bands, GBR */
-		.leaflet--projects { --accent: #1c5bb5; }
-		.leaflet--projects .leaflet-head {
-			color: #fff;
-			background: linear-gradient(
-				115deg,
-				#1c5bb5 0 60%, #fff 60% 63%, #e2231a 63% 76%, #fff 76% 79%, #14397e 79% 100%
-			);
-		}
-		.leaflet--projects .leaflet-body { counter-reset: svc; }
-
-		.project {
-			counter-increment: svc;
-			display: grid;
-			grid-template-columns: 2.8rem minmax(0, 1fr);
-			column-gap: 1rem;
-		}
-		.project::before {
-			content: counter(svc);
-			grid-column: 1;
-			grid-row: 1 / span 4;
-			align-self: start;
-			display: grid;
-			place-items: center;
-			width: 2.8rem;
-			height: 2.8rem;
-			background: var(--accent);
-			color: #fff;
-			font-weight: 700;
-			font-size: 1.5rem;
-		}
-		.project > * { grid-column: 2; }
-		.project + .project { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px dotted var(--accent); }
-		.project h3 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; }
-		.project h3 a { color: #151515; }
-		.project h3 a:hover { color: var(--accent); }
-		.stack { margin: 0.2rem 0 0.6rem !important; font-size: 0.85rem !important; font-weight: 700; color: var(--accent); }
-
-		/* 3. Photographs: yellow "day out" leaflet with halftone dots and a sticker */
-		.leaflet--photos { --paper: #fff7c9; --accent: #151515; }
-		.leaflet--photos .leaflet-head { background: #ffd100; color: #131313; border-bottom: 0.55rem solid #131313; }
-		.leaflet--photos .leaflet-head::before {
-			content: "";
-			position: absolute;
-			inset: 0 0 0 40%;
-			background-image: radial-gradient(circle, #131313 24%, transparent 26%);
-			background-size: 14px 14px;
-			-webkit-mask-image: linear-gradient(to left, #000, transparent);
-			mask-image: linear-gradient(to left, #000, transparent);
-			opacity: 0.85;
-		}
-		.leaflet--photos .leaflet-head > :not(.sticker) { position: relative; }
-
-		.sticker {
-			position: absolute;
-			right: 1.75rem;
-			top: 50%;
-			display: grid;
-			place-items: center;
-			width: 5.4rem;
-			height: 5.4rem;
-			border-radius: 50%;
-			background: #d0202b;
-			color: #fff;
-			font-size: 1.2rem;
-			font-weight: 700;
-			line-height: 1;
-			text-align: center;
-			transform: translateY(-50%) rotate(-12deg);
-			box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
-		}
-
-		.gallery {
-			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
-			gap: 1.25rem;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-		}
-
-		.gallery figure {
-			margin: 0;
-			padding: 0.4rem 0.4rem 0;
-			background: #fff;
-			box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-		}
-		.gallery li:nth-child(odd) figure { transform: rotate(-0.8deg); }
-		.gallery li:nth-child(even) figure { transform: rotate(0.8deg); }
-		.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-		.gallery figcaption {
-			margin: 0.4rem -0.4rem 0;
-			padding: 0.4rem 0.7rem;
-			background: #131313;
-			color: #ffd100;
-			font-size: 0.85rem;
-			font-weight: 700;
-		}
-
-		/* 4. Contact: narrower red enquiries leaflet with a cut-out coupon */
-		.leaflet--contact { --accent: #b3151f; max-width: 38rem; margin-right: auto; margin-left: auto; }
-		.leaflet--contact .leaflet-head { background: #d0202b; color: #fff; padding-bottom: 2rem; }
-		.leaflet--contact .leaflet-head::before {
-			content: "";
-			position: absolute;
-			inset: 0 0 0 50%;
-			background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0 0.7rem, transparent 0.7rem 1.4rem);
-			-webkit-mask-image: linear-gradient(to left, #000, transparent);
-			mask-image: linear-gradient(to left, #000, transparent);
-		}
-		.leaflet--contact .leaflet-head > * { position: relative; }
-
-		.coupon {
-			position: relative;
-			margin: 0;
-			padding: 1.5rem 1.25rem 0.75rem;
-			list-style: none;
-			border: 2px dashed #151515;
-			font-size: 1.05rem;
-		}
-		.coupon::before {
-			content: "Cut along the dotted line";
-			position: absolute;
-			top: -0.75rem;
-			left: 1rem;
-			padding: 0 0.5rem;
-			background: var(--paper);
-			font-size: 0.75rem;
-			font-weight: 700;
-		}
-		.coupon li { display: flex; gap: 1rem; padding: 0.6rem 0; }
-		.coupon li + li { border-top: 1px dotted #8a8a84; }
-		.coupon span { flex: 0 0 6.5rem; font-weight: 700; }
-
-		/* ---------- Motto ---------- */
-		.motto {
-			width: min(52rem, calc(100% - 2rem));
-			margin: 1rem auto 4rem;
-			font-size: clamp(1.4rem, 8.5vw, 4.5rem);
-			white-space: nowrap;
-			font-weight: 700;
-			letter-spacing: -0.045em;
-			line-height: 0.92;
-			text-align: center;
-			color: light-dark(#151515, #f1f1ee);
-		}
-
-		/* ---------- Post-it status note ---------- */
-		.nameplate { position: relative; }
-
-		.postit {
-			position: absolute;
-			top: -1.1rem;
-			right: clamp(1rem, 4vw, 3rem);
-			z-index: 2;
-			width: clamp(9rem, 21vw, 12rem);
-			min-height: clamp(8.5rem, 17vw, 11rem);
-			padding: 1.1rem 0.9rem 0.8rem;
-			transform: rotate(3deg);
-			background: linear-gradient(170deg, #fff08a, #ffe14d);
-			color: #3a3320;
-			font-family: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-			font-size: clamp(0.68rem, 1.3vw, 0.8rem);
-			line-height: 1.45;
-			box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15), 0 8px 14px rgba(0, 0, 0, 0.25);
-		}
-		.postit::before {
-			content: "";
-			position: absolute;
-			inset: 0 0 auto 0;
-			height: 0.7rem;
-			background: linear-gradient(rgba(0, 0, 0, 0.07), transparent);
-		}
-		.postit { display: flex; flex-direction: column; }
-		.postit-date { margin-top: auto; padding-top: 0.5rem; }
-
-		@media (max-width: 520px) {
-			.postit { display: none; }
-		}
-
-		/* ---------- Footer ---------- */
-		footer { background: var(--black); color: var(--white); }
-
-		.hazard {
-			height: 0.7rem;
-			background: repeating-linear-gradient(45deg, var(--yellow) 0 14px, var(--black) 14px 28px);
-		}
-
-		footer p {
-			margin: 0;
-			padding: 1.25rem 1rem 1.75rem;
-			text-align: center;
-			font-size: 0.9rem;
-			overflow-wrap: anywhere;
-		}
-
-		/* ---------- Small screens ---------- */
-		@media (max-width: 760px) {
-			.cartouche { grid-template-columns: 1fr; }
-			.key { justify-self: start; }
-		}
-
-		@media (max-width: 520px) {
-			.cis-board { font-size: 0.85rem; }
-			.cis-row { align-items: flex-start; }
-			.cis-rank { width: 2.2em; }
-			.cis-time { width: 3.6em; }
-			.cis-plat { width: 1.8em; }
-			.cis-status { width: 5.8em; }
-			.cis-dest { padding-left: 0.5em; white-space: normal; line-height: 1.15; }
-
-			.leaflet { margin-bottom: 1.75rem; }
-			.leaflet-head { padding: 1.25rem 1.1rem 2rem; }
-			.leaflet--about .leaflet-head { padding-bottom: 3rem; }
-			.leaflet-head h2 { font-size: clamp(1.9rem, 10vw, 2.6rem); }
-			.leaflet-body { padding: 1.25rem 1.1rem; }
-			.leaflet--about .leaflet-body > p:first-child { font-size: 1.2rem; }
-			.skills { padding: 0.9rem 1rem; }
-
-			.project { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 0.75rem; }
-			.project::before { width: 2.2rem; height: 2.2rem; font-size: 1.2rem; }
-
-			.gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
-			.gallery figcaption { padding: 0.35rem 0.5rem; font-size: 0.75rem; }
-			.sticker { width: 3.4rem; height: 3.4rem; font-size: 0.85rem; right: 0.9rem; }
-
-			.coupon { padding: 1.4rem 1rem 0.5rem; }
-			.coupon li { flex-direction: column; gap: 0.1rem; }
-			.coupon span { flex: none; }
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			html { scroll-behavior: auto; }
-			.cis-blink { animation: none; }
-			.cis-scroll-container { overflow: visible; flex: 1 1 100%; }
-			.cis-scroll-row { flex-wrap: wrap; }
-			.cis-scroll-text { animation: none; transform: none; white-space: normal; }
-			.platform-arrow { transition: none; }
-		}
-	</style>
 </head>
-<body>
+<body style={`--bg-image: url(${bgImage.src})`}>
+<div class="page">
 
-<header class="hero">
-	<div class="nameplate">
-		<div class="cartouche sign">
-		<span class="footpath" aria-hidden="true">
-			<svg class="fp-curves" viewBox="0 0 200 72" preserveAspectRatio="none"><path d="M0 70 C20 70 30 28 50 28 S80 70 100 70 S130 28 150 28 S180 70 200 70"/></svg>
-			<svg class="fp-loop" viewBox="0 0 90 72"><path d="M0 70 C26 70 52 66 56 44 C60 20 30 14 26 36 C22 60 58 70 90 70"/></svg>
-			<span class="fp-line"></span>
-		</span>
-				<div class="cartouche-head" aria-hidden="true"><span>Explorer &middot; Welcome to my website! &middot; 1:25 000</span><span>SD 48 58</span></div>
-				<div>
-					<h1>Alfie Ralls<svg class="trig" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1.5 22.5 20.5H1.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="14" r="2" fill="currentColor"/></svg></h1>
-				</div>
-		</div>
-		<aside class="postit" aria-label="Current status">
-			<p>{status}</p>
-			<p class="postit-date">Updated <time datetime={builtISO}>{built}</time></p>
-		</aside>
-	</div>
+	<Navigation />
 
-	<div class="board sign">
-		<div class="cis-board">
-			<div class="cis-row">
-				<span class="cis-rank">1st</span>
-				<span class="cis-time">11<span class="cis-colon">:</span>16</span>
-				<span class="cis-plat">4</span>
-				<span class="cis-dest">BSc Computer Science</span>
-				<span class="cis-status cis-blink cis-on-time">On time</span>
+	<main class="grid">
+
+		<div class="about-row wide">
+		<section class="box" id="about">
+			<h2>About me</h2>
+			<div>
+				<p>Hello! I’m Alfie,
+					<br>I am a Computer Science student at Lancaster University and Engineering Manager at <a href="https://bailriggfm.co.uk"> 95.3 Bailrigg FM</a>.</p>
+				<p>95.3 Bailrigg FM is Lancaster's student radio station. It is here where I look after the servers and technical equipment that keep us on air. It's a lot of responsibility, often stressful and scary, but very rewarding.<br>
+					Over the summer I did a placement with Network Rail in the Engineering and Asset Management team in Scotland. I sat in on meetings and completed assignments, including one with contractors on an electrification project, which gave me a good view of how the UK's railways are managed, maintained and upgraded.<br>
+					Right now I'm working through second-year coursework. Enjoying messing with this website, Bailrigg FM and other projects on the side.
+
+				</p>
 			</div>
-
-			<div class="cis-scroll-row">
-				<span class="cis-calling-label">Calling at</span>
-				<div class="cis-scroll-container">
-					<span class="cis-scroll-text" style="animation-duration: 30s;">Software Development, Fundamentals of Computer Science, Digital Systems, Professionalism in Practice, Group Projects, Internet Applications, Data Engineering, Networks and Systems, HCI: Designing for People, Sustainable Computing, Secure Data and Systems, and Applied Security Methods</span>
-				</div>
+		</section>
+		<section class="box" id="portrait">
+			<h2>Photo</h2>
+			<div>
+				<img src={profileImage.src} alt="Me!"/>
+				<p>This is a dithered photo of me at Lancaster railway station watching a Class 390 Pendolino speed by</p>
 			</div>
-
-			<div class="cis-row">
-				<span class="cis-rank">2nd</span>
-				<span class="cis-time">O6<span class="cis-colon">:</span>OO</span>
-				<span class="cis-plat">1</span>
-				<span class="cis-dest">Cairngorms Nat. Park</span>
-				<span class="cis-status">Expected</span>
-			</div>
-
-			<div class="cis-scroll-row">
-				<span class="cis-calling-label">Calling at</span>
-				<div class="cis-scroll-container">
-					<span class="cis-scroll-text" style="animation-duration: 18s;">65L Backpack, OS Maps, Jetboil, Phoxx II V2, Sleeping Bag, Lantern, Hiking Poles, Raincoat, Walking Boots, Dry Socks, Water, and Food Packets</span>
-				</div>
-			</div>
+		</section>
 		</div>
 
-		<p class="board-note">Do not use for actual train times.</p>
-	</div>
+		<section class="box wide" id="departure-board">
+		<h2>CIS Departure Board</h2>
+			<div class="board sign">
+				<div class="cis-board">
+					<div class="cis-row">
+						<span class="cis-rank">1st</span>
+						<span class="cis-time">11<span class="cis-colon">:</span>16</span>
+						<span class="cis-plat">4</span>
+						<span class="cis-dest">BSc Computer Science</span>
+						<span class="cis-status cis-blink cis-on-time">On time</span>
+					</div>
 
-	<a class="platform-sign sign" href="#about">
-		<span class="platform-label">Leaflets and advertisements</span>
-		<svg class="platform-arrow" viewBox="0 0 24 40" aria-hidden="true" focusable="false">
-			<path fill="currentColor" d="M8 0H16V22H24L12 40L0 22H8Z" />
-		</svg>
-	</a>
+					<div class="cis-scroll-row">
+						<span class="cis-calling-label">Calling at</span>
+						<div class="cis-scroll-container">
+							<span class="cis-scroll-text" style="animation-duration: 30s;">Software Development, Fundamentals of Computer Science, Digital Systems, Professionalism in Practice, Group Projects, Internet Applications, Data Engineering, Networks and Systems, HCI: Designing for People, Sustainable Computing, Secure Data and Systems, and Applied Security Methods</span>
+						</div>
+					</div>
 
-</header>
+					<div class="cis-row">
+						<span class="cis-rank">2nd</span>
+						<span class="cis-time">O6<span class="cis-colon">:</span>OO</span>
+						<span class="cis-plat">1</span>
+						<span class="cis-dest">Cairngorms Nat. Park</span>
+						<span class="cis-status">Expected</span>
+					</div>
 
-<main>
-	<section id="about" class="leaflet leaflet--about">
-		<header class="leaflet-head">
-			<p class="eyebrow">Welcome aboard</p>
-			<h2>About</h2>
-		</header>
-		<div class="leaflet-body">
-			<p>I'm Alfie <br> Computer Science student at Lancaster University, and Engineering Manager at Bailrigg FM. <br>Thank you for visiting my website :)</p>
-			<p><a href="https://www.bailriggfm.co.uk" target="_blank" rel="noopener noreferrer">95.3 Bailrigg FM</a>, is Lancaster's student radio station. It is here where I look after the servers and technical equipment that keep us on air. It's a lot of responsibility, often stressful and scary, but very rewarding.</p>
-			<p>Over the summer I did a placement with Network Rail in the Engineering and Asset Management team in Scotland. I sat in on meetings well beyond that remit, including one with contractors on an electrification project, which gave me a broad view of how the UK's railways are managed, maintained and upgraded.</p>
-			<p>Right now I'm working through second-year coursework. Enjoying messing with this website, Bailrigg FM and other projects on the side.</p>
-
-			<div class="skills">
-				<p><strong>Languages:</strong> Python, Java, C/C++, Bash, HTML/CSS, SQL<br>
-					<strong>Frameworks:</strong> React, Astro, deck.gl<br>
-					<strong>Infrastructure:</strong> Linux, Proxmox, Docker, Pi-hole<br>
-					<strong>Hardware &amp; RF:</strong> Raspberry Pi, server maintenance, VHF transmission<br>
-					<strong>Other:</strong> Git, OpenStreetMap data, realtime APIs, JetBrains IDEs</p>
+					<div class="cis-scroll-row">
+						<span class="cis-calling-label">Calling at</span>
+						<div class="cis-scroll-container">
+							<span class="cis-scroll-text" style="animation-duration: 18s;">65L Backpack, OS Maps, Jetboil, Phoxx II V2, Sleeping Bag, Lantern, Hiking Poles, Raincoat, Walking Boots, Dry Socks, Water, and Food Packets</span>
+						</div>
+					</div>
+				</div>
 			</div>
-		</div>
-	</section>
+		</section>
 
-	<section id="projects" class="leaflet leaflet--projects">
-		<header class="leaflet-head">
-			<p class="eyebrow">Service information</p>
+		<section class="box wide" id="projects">
 			<h2>Projects</h2>
-		</header>
-		<div class="leaflet-body">
-			{projects.map((p) => (
-				<article class="project">
-					<h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
-					<p class="stack">{p.stack}</p>
-					<p>{p.text}</p>
-					{p.link && <p><a href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label} &rarr;</a></p>}
-				</article>
-			))}
-		</div>
-	</section>
+			<div>
+				<ul class="list">
+					<li><b>RailGraph</b>: slowly but surely parsing the British railway network into a map view with a timeline slider</li>
+					<li><b>Bailrigg FM</b>: Engineering and managing.</li>
+					<li><b>Homelab</b>: an Optiplex and a Raspberry Pi doing server things for me!</li>
+				</ul>
+			</div>
+		</section>
 
-	<section id="photos" class="leaflet leaflet--photos">
-		<header class="leaflet-head">
-			<p class="eyebrow">Make a day of it</p>
-			<h2>Photographs</h2>
-			<span class="sticker" aria-hidden="true">Day<br>out</span>
-		</header>
-		<div class="leaflet-body">
-			<p>Lovingly dithered for your enjoyment</p>
-			<ul class="gallery">
-				{photos.map((photo) => (
-					<li>
-						<figure>
-							<Image
-								src={photo.asset}
-								alt={photo.title}
-								width={600}
-								widths={[300, 450, 600]}
-								sizes="(max-width: 520px) 45vw, 230px"
-								quality={85}
-								loading="lazy"
-							/>
-							<figcaption>{photo.title}</figcaption>
-						</figure>
+		<div class="now-column">
+			<section class="box" id="now">
+				<h2>Right now</h2>
+				<div>
+					<div class="now">
+						<p>&gt; {status}</p>
+						<p><span>&gt; {revised}</span> <span class="caret" aria-hidden="true"></span></p>
+					</div>
+				</div>
+			</section>
+
+			<section class="box" id="now-listening">
+				<h2>Now listening</h2>
+				<div class="listening-content">
+					<div>
+						<p>Motherboard - Daft Punk</p>
+					</div>
+					<div class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+				</div>
+			</section>
+		</div>
+
+		<section class="box" id="changelog">
+			<h2>Changelog</h2>
+			<div>
+				<ul class="log" tabindex="0" aria-label="Site changelog, newest first">
+					{changelog.map((c) => (
+						<li><time datetime={c.date}>{fmt(c.date)}</time> <span>{c.note}</span></li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section class="box wide" id="notes">
+			<h2>Notes</h2>
+			<div>
+				<ul class="list">
+					<li><b>What is dithering?</b><br>
+						Dithering is an applied form of noise to visual media used to randomise quanitzation error.
+						This is used to prevent patterns such as colour-banding in images, or as a stylistic technique,
+						since it looks quite cool.</li>
+					<li><b>What is the background image?</b><br>
+						The background image is a photo I took of a rock on Carnedd Lwyd,
+						the summit you can see on the left belongs to Cyfrwy, with Cadair Idris behind.
 					</li>
-				))}
-			</ul>
-		</div>
-	</section>
+				</ul>
+			</div>
+		</section>
 
-	<section id="contact" class="leaflet leaflet--contact">
-		<header class="leaflet-head">
-			<p class="eyebrow">Enquiries &amp; bookings</p>
+		<section class="box wide" id="photos">
+			<h2>Photos</h2>
+			<div>
+				<ul class="shots" tabindex="0" aria-label="Photo carousel, scroll sideways">
+					{photos.map((p) => (
+						<li>
+							<figure>
+								<img src={p.asset.src} width={p.asset.width} height={p.asset.height} alt={p.title} loading="lazy" decoding="async" />
+								<figcaption>{p.title}</figcaption>
+							</figure>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section class="box" id="links">
+			<h2>Webrings</h2>
+			<div>
+				<p>Explore more of the indie web using the<br> <a href="/webrings">webrings page</a>!</p>
+			</div>
+		</section>
+
+		<section class="box" id="contact">
 			<h2>Contact</h2>
-		</header>
-		<div class="leaflet-body">
-			<ul class="coupon">
-				<li><span>Email</span><a href="mailto:scroll_cosy_2v@icloud.com">scroll_cosy_2v@icloud.com</a></li>
-				<li><span>GitHub</span><a href="https://github.com/Alfie-Sci">github.com/Alfie-Sci</a></li>
-				<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/alfie-ralls-7b80ab386/">linkedin.com/in/alfie-ralls</a></li>
-			</ul>
-		</div>
-	</section>
-</main>
+			<div>
+				<p>Find my contact details and other links on the <br> <a href="/links">links page</a>.</p>
+			</div>
+		</section>
+	</main>
 
-<p class="motto">We’re getting there.</p>
+	<footer>
+		last revised <time datetime={revisedISO}>{revised}</time><br />
+		all photos are my own <br />
+		made with HTML and CSS on a rainy winter's evening in Lancashire <br />
+	</footer>
 
-<footer>
-	<div class="hazard" aria-hidden="true"></div>
-	<p>Check out <a>https://ben0x00.com</a><br>
-		This website does not use JavaScript. <br>
-		Made with love.</p>
-</footer>
-
+</div>
 </body>
 </html>
+
+<style is:global>
+	:root {
+		color-scheme: dark;
+		--bg: #000000; --dot: #222820; --panel: #1a1a1a; --ink: #e9e7e0; --dim: #b4b6a8;
+		--accent: #575757; --accent2: #333333;
+		--bar-a: #263a2a; --bar-b: #0c1c14; --shadow: #18251b;
+		--link: #b5d49a; --visited: #b5d49a; --glow: #b7c5a5; --hover: #fff;
+		--now-bg: #121a14; --shot-a: #829677; --shot-b: #151d16; --blue: #0059a6;
+		--black: #131313; --white: #ffffff; --yellow: #ffd100; --amber: #ffaa00;
+		--amber-dim: #cc8800; --green: #00ff00; --grey: #5a5a5a;
+
+		--dots: 'Doto', ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+		--serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+	}
+
+	html { scroll-behavior: smooth; }
+	body {
+		margin: 0;
+		background: var(--bg);
+		position: relative;
+		color: var(--ink);
+		font: 1rem/1.65 "Literata", Georgia, serif;
+	}
+	::selection { background: var(--accent); color: #fff; }
+	a { color: var(--link); } a:visited { color: var(--visited); } a:hover { color: var(--hover); }
+	.page { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 2rem; }
+
+	header { margin-bottom: 1.2rem; padding: 1.2rem 1rem; text-align: center; color: var(--white)}
+	header h1 { margin: 0; font: 700 clamp(1.9rem, 7vw, 3.4rem)/1.1 "Space Mono", monospace; }
+	header p { margin: 0.5rem 0 0; font: 400 0.85rem "Space Mono", monospace; color: var(--dim); }
+
+	.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: start; }
+	.wide { grid-column: 1 / -1; }
+	.about-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+	#portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+	#portrait p { margin-top: 0.8rem; }
+	.box { background: var(--panel); border: 2px solid var(--accent); }
+	.box h2 { margin: 0; padding: 0.3rem 0.7rem; background: var(--bar-b); border-bottom: 2px solid var(--accent); font: 700 0.8rem "Space Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #e8e8e8; }
+	.box > div { padding: 0.8rem 0.9rem; }
+	.box p { margin: 0 0 0.8rem; } .box p:last-child { margin-bottom: 0; }
+
+	.list { margin: 0; padding: 0; list-style: none; }
+	.list li { margin: 0 0 0.7rem; padding-left: 1rem; position: relative; }
+	.list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
+	.list b { font-family: "Space Mono", monospace; color: var(--glow); }
+
+	.now { padding: 0.7rem 0.8rem; background: var(--now-bg); border: 1px dashed var(--accent2); font: 400 0.85rem/1.55 "Space Mono", monospace; }
+	.now p { margin: 0 0 0.5rem; } .now span { color: var(--dim); }
+	.now-column { display: grid; gap: 1.2rem; }
+	.listening-content { display: flex; align-items: flex-start; gap: 1rem; }
+	.listening-content > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+	.waveform { display: flex; flex: none; align-items: center; gap: 3px; height: 1.5rem; margin-left: auto; }
+	.waveform span { width: 4px; height: 100%; background: var(--glow); transform: scaleY(0.35); animation: waveform 0.8s steps(4) infinite alternate; }
+	.waveform span:nth-child(2n) { animation-delay: -0.3s; }
+	.waveform span:nth-child(3n) { animation-delay: -0.6s; }
+	@keyframes waveform { to { transform: scaleY(1); } }
+	.caret { display: inline-block; width: 0.5em; height: 1em; vertical-align: -0.15em; background: var(--glow); animation: blink 1s steps(1) infinite; }
+	@keyframes blink { 50% { opacity: 0; } }
+
+	.shots {
+		display: flex;
+		gap: 1rem;
+		margin: 0;
+		padding: 0 0 0.9rem;
+		list-style: none;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-color: var(--accent) var(--panel);
+	}
+	.shots li { flex: 0 0 min(64%, 17.6rem); scroll-snap-align: start; }
+	.shots:focus-visible { outline: 2px dashed var(--accent2); outline-offset: 4px; }
+	.shots figure { margin: 0; font: 400 0.7rem/1.35 "Space Mono", monospace; color: var(--dim); }
+	.shots figcaption { margin-top: 0.35rem; }
+	.shots img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 2; object-fit: cover; border: 2px solid var(--accent2); box-sizing: border-box; }
+
+	.log { margin: 0; padding: 0; list-style: none; max-height: 14rem; overflow-y: auto; font: 400 0.85rem/1.55 "Space Mono", monospace; scrollbar-color: var(--accent) var(--panel); }
+	.log:focus-visible { outline: 2px dashed var(--accent2); outline-offset: 4px; }
+	.log li { margin: 0 0 0.5rem; padding-left: 1rem; position: relative; }
+	.log li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
+	.log time { color: var(--glow); font-weight: 700; margin-right: 0.5rem; }
+
+	.btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+	.b88 { display: grid; place-items: center; width: 88px; height: 31px; box-sizing: border-box; border: 2px solid; border-color: #829677 #263a2a #263a2a #829677; font: 700 10px/1 "Space Mono", monospace; letter-spacing: 0.04em; text-decoration: none; }
+	.b88:visited { color: inherit; }
+	.ring { font: 400 0.8rem "Space Mono", monospace; }
+
+	footer { margin-top: 1.4rem; padding: 0.8rem 1rem; text-align: center; border: 2px solid var(--accent); background: var(--panel); font: 400 0.75rem/1.8 "Space Mono", monospace; color: var(--dim); }
+	footer b { color: var(--glow); }
+
+	@media (max-width: 700px) { .grid, .about-row { grid-template-columns: 1fr; } }
+	@media (prefers-reduced-motion: reduce) { .caret, .waveform span { animation: none; } html { scroll-behavior: auto; } }
+
+	/* ---------- Departure board ---------- */
+	.board {
+		--bg: #050505;
+		--fg: #3a3a3a;
+		background: #000;
+		color: var(--amber);
+		font-family: var(--dots),serif;
+		font-variation-settings: "ROND" 100;
+		font-weight: 500;
+		letter-spacing: 0.05em;
+	}
+
+	.board-title {
+		margin: 0 0 0.9rem;
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0;
+		color: var(--white);
+	}
+
+	.cis-board { font-size: clamp(1.25rem, 1.5vw, 0.9rem); }
+
+	.cis-on-time { color: var(--green); text-shadow: 0 0 5px rgba(0, 255, 0, 0.4); }
+
+	.cis-row {
+		display: flex;
+		justify-content: flex-start;
+		text-shadow: 0 0 1px rgba(255, 170, 0, 0.5);
+	}
+
+	.cis-colon {
+		color: transparent;
+		text-shadow: none;
+		position: relative;
+		display: inline-block;
+		width: 0.5em;
+	}
+	.cis-colon::after {
+		content: ""; position: absolute; left: 40%; top: 35%;
+		transform: translateX(-50%); width: 2px; height: 2px;
+		background-color: var(--amber); box-shadow: 0 8px 0 var(--amber);
+	}
+
+	.cis-rank   { width: 2.6em; flex: none; }
+	.cis-time   { width: 4em; flex: none; }
+	.cis-plat   { width: 2.4em; flex: none; text-align: center; }
+	.cis-dest   { flex: 1; min-width: 0; padding-left: 0.9em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.cis-status { width: 6em; flex: none; text-align: right; white-space: nowrap; }
+
+	.cis-scroll-row {
+		display: flex;
+		font-size: 0.8em;
+		margin-bottom: 0.9em;
+		padding-bottom: 0.6em;
+		background-image: linear-gradient(to right, var(--amber-dim) 1px, transparent 1px);
+		background-size: 2px 1px;
+		background-position: bottom left;
+		background-repeat: repeat-x;
+	}
+	.cis-board > div:last-child { background-image: none; margin-bottom: 0; padding-bottom: 0; }
+
+	.cis-calling-label { white-space: nowrap; margin-right: 1rem; color: var(--amber-dim); }
+	.cis-scroll-container { flex-grow: 1; overflow: hidden; position: relative; container-type: inline-size; }
+	.cis-scroll-text {
+		display: inline-block;
+		white-space: nowrap;
+		animation: cis-scroll linear infinite;
+		will-change: transform;
+		transform: translateZ(0);
+		backface-visibility: hidden;
+	}
+	@keyframes cis-scroll {
+		0%   { transform: translate3d(100cqi, 0, 0); }
+		100% { transform: translate3d(-100%, 0, 0); }
+	}
+
+	.cis-blink { animation: cis-blinker 2s step-start infinite; }
+	@keyframes cis-blinker { 50% { opacity: 0; } }
+
+	.board-note {
+		margin: 1.1rem 0 0;
+		font-size: 0.85rem;
+		font-weight: 400;
+		letter-spacing: 0;
+		color: #8a8a8a;
+	}
+
+</style>

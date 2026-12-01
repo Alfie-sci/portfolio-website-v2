@@ -9,7 +9,6 @@ Hosted at https://alfieralls.com/
 This website is hosted and managed by Cloudflare workers & pages. Which is free and I am eternally grateful for that fact.
 
 ## To-Dos
-- A blog section
 - More indie web thingymabobs
 - RSS feed
 

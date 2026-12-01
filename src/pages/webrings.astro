@@ -1,0 +1,24 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="Webrings" description="Webrings Alfie Ralls is part of">
+	<section class="box">
+		<h1 class="box-title">Webrings</h1>
+		<div class="box-content">
+			<p>Enjoy other pages on the indie web :)</p>
+			<div class="ring" aria-label="Ditherring navigation">
+				<a href="https://ditherring.site/previous">← prev</a>
+				<a href="https://ditherring.site">
+					<img src="https://ditherring.site/ditherring.gif" alt="ditherring.site" width="88" height="31" />
+				</a>
+				<a href="https://ditherring.site/next">next →</a>
+			</div>
+		</div>
+	</section>
+</SiteLayout>
+
+<style>
+	.ring { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; font-family: "Space Mono", monospace; }
+	.ring img { display: block; image-rendering: pixelated; }
+</style>

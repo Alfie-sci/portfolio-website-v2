@@ -1,0 +1,56 @@
+---
+import bgImage from '../assets/bg-dithered.png';
+import Navigation from '../components/Navigation.astro';
+import '../components/background.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{title} | Alfie Ralls</title>
+	{description && <meta name="description" content={description} />}
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" />
+</head>
+<body style={`--bg-image: url(${bgImage.src})`}>
+	<div class="page">
+		<Navigation />
+		<main><slot /></main>
+		<footer>
+			all photos are my own <br />
+			made with HTML and CSS on a rainy winter's evening in Lancashire <br />
+			<a href="/">back to the homepage</a>
+		</footer>
+	</div>
+</body>
+</html>
+
+<style is:global>
+	:root {
+		color-scheme: dark;
+		--bg: #000000; --panel: #1a1a1a; --ink: #e9e7e0; --dim: #b4b6a8;
+		--accent: #575757; --bar-b: #0c1c14; --link: #b5d49a;
+		--visited: #b5d49a; --glow: #b7c5a5; --hover: #fff;
+	}
+	body { margin: 0; background: var(--bg); position: relative; color: var(--ink); font: 1rem/1.65 "Literata", Georgia, serif; }
+	::selection { background: var(--accent); color: #fff; }
+	a { color: var(--link); } a:visited { color: var(--visited); } a:hover { color: var(--hover); }
+	a:focus-visible { outline: 2px dashed var(--glow); outline-offset: 4px; }
+	.page { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 2rem; }
+	.box { background: var(--panel); border: 2px solid var(--accent); }
+	.box-title { margin: 0; padding: 0.3rem 0.7rem; background: var(--bar-b); border-bottom: 2px solid var(--accent); font: 700 0.8rem "Space Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #e8e8e8; }
+	.box-content { padding: 0.8rem 0.9rem; overflow-wrap: anywhere; }
+	.box-content p:first-child { margin-top: 0; }
+	.box-content p:last-child { margin-bottom: 0; }
+	footer { margin-top: 1.4rem; padding: 0.8rem 1rem; text-align: center; border: 2px solid var(--accent); background: var(--panel); font: 400 0.75rem/1.8 "Space Mono", monospace; color: var(--dim); }
+</style>

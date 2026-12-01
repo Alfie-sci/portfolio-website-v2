@@ -1,0 +1,48 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="Links" description="Contact and links for Alfie Ralls">
+	<div class="links-grid">
+		<section class="box">
+			<h1 class="box-title">Email</h1>
+			<div class="box-content">
+				<p>Email me here: <a href="mailto:scroll_cosy_2v@icloud.com">scroll_cosy_2v@icloud.com</a></p>
+			</div>
+		</section>
+
+		<section class = "box">
+			<h1 class="box-title">GitHub</h1>
+			<div class="box-content">
+				<p>Find this website's source code and my other projects on GitHub <a href="https://github.com/alfie-sci"> https://github.com/alfie-sci</a>.</p>
+			</div>
+		</section>
+
+		<section class = "box">
+			<h1 class="box-title">Linkedin</h1>
+			<div class="box-content">
+				<p>To potential employers: this website is more of a casual project, you're welcome to look around, but for more employable qualities, see my LinkedIn <a href="https://www.linkedin.com/in/alfie-ralls-7b80ab386/"> https://www.linkedin.com/in/alfie-ralls-7b80ab386/</a>.</p>
+			</div>
+		</section>
+
+		<section class = "box">
+			<h1 class="box-title">Ben's Website</h1>
+			<div class="box-content">
+				<p> <a href="https://ben0x00.com"> ben0x00.com </a> </p>
+			</div>
+		</section>
+	</div>
+</SiteLayout>
+
+<style>
+	.links-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.2rem;
+		align-items: start;
+	}
+
+	@media (max-width: 700px) {
+		.links-grid { grid-template-columns: 1fr; }
+	}
+</style>

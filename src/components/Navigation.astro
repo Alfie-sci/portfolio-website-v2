@@ -1,0 +1,14 @@
+<nav aria-label="Main navigation">
+	<a href="/">home</a>
+	<a href="/links">links</a>
+	<a href="/webrings">webrings</a>
+	<a href="/sitemap">sitemap</a>
+</nav>
+
+<style>
+	nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; margin: 0 0 1.4rem; font: 400 0.85rem "Space Mono", monospace; }
+	a, a:visited { color: #fff; }
+	a::before { content: "[ "; } a::after { content: " ]"; }
+	a:hover, a:focus-visible { color: #000; background: #fff; }
+	a:focus-visible { outline: 2px dashed #fff; outline-offset: 4px; }
+</style>
