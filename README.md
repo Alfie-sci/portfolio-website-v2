@@ -11,6 +11,7 @@ This website is hosted and managed by Cloudflare workers & pages. Which is free 
 ## To-Dos
 - More indie web thingymabobs
 - RSS feed
+- 'Uses' box detailing the hardware and software that I use
 
 ## Licensing
 The source code of this project is licensed under the MIT License — see LICENSE for details.
