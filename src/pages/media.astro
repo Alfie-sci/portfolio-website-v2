@@ -1,0 +1,83 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+// Replace these placeholders with your favourite songs, in order.
+const songs = [
+	{ title: 'Villa Rose', artist: 'Caravan Palace', note: 'Best song ever from the best band ever' },
+	{ title: 'Concrete Halls', artist: 'C418', note: 'A haunting ambient song from the Minecraft soundtrack' },
+	{ title: 'Fission', artist: 'Ludwig Göransson', note: 'The opening track of the best movie ever' },
+];
+
+// Replace these placeholders with your favourite films, in order.
+const films = [
+	{ title: 'Oppenheimer', director: 'Christopher Nolan', note: '3 hours of straight joy and awe' },
+	{ title: 'Obsession', director: 'Curry Barker', note: 'The best surprise when I went to the cinema' },
+	{ title: 'Dune', director: 'Denis Villeneuve', note: 'My desert. My Arrakis. My Dune.' },
+];
+---
+
+<SiteLayout title="Media" description="A collection of Alfie's favourite songs and films">
+	<section class="box music-hall">
+		<h1 class="box-title">The grand listening room</h1>
+		<div class="box-content">
+			<header class="introduction">
+				<p class="eyebrow">A most distinguished collection</p>
+				<h2>Top songs</h2>
+				<p>Certified tuneage</p>
+				<span class="ornament" aria-hidden="true">✦ &nbsp; ◆ &nbsp; ✦</span>
+			</header>
+			<ol class="song-list">
+				{songs.map((song) => (
+					<li>
+						<div class="song-details">
+							<h3>{song.title}</h3>
+							<p class="artist">{song.artist}</p>
+							<p>{song.note}</p>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+	<section class="box music-hall film-hall">
+		<h2 class="box-title">The grand picture house</h2>
+		<div class="box-content">
+			<header class="introduction">
+				<p class="eyebrow">A most illustrious selection</p>
+				<h2>Favourite films</h2>
+				<p>Certified filmage</p>
+				<span class="ornament" aria-hidden="true">✦ &nbsp; ◆ &nbsp; ✦</span>
+			</header>
+			<ol class="song-list">
+				{films.map((film) => (
+					<li>
+						<div class="song-details">
+							<h3>{film.title}</h3>
+							<p class="artist">{film.director}</p>
+							<p>{film.note}</p>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+</SiteLayout>
+
+<style>
+	.music-hall { border-color: var(--accent); }
+	.film-hall { margin-top: 1.2rem; }
+	.introduction { text-align: center; padding: 1.5rem 1rem 1rem; }
+	.eyebrow { color: var(--link); font: 700 0.7rem/1.5 "Space Mono", monospace; letter-spacing: 0.18em; text-transform: uppercase; }
+	.introduction h2 { margin: 0.3rem 0; color: var(--ink); font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.1; font-weight: 400; }
+	.introduction p { color: var(--dim); }
+	.introduction .eyebrow { color: var(--link); }
+	.ornament { display: block; color: var(--link); margin-top: 1rem; }
+	.song-list { list-style: none; counter-reset: song; padding: 0; margin: 0; }
+	.song-list li { counter-increment: song; display: flex; gap: 1.3rem; align-items: flex-start; padding: 1.2rem; border-top: 1px solid var(--accent); }
+	.song-list li::before { content: counter(song, decimal-leading-zero); color: var(--link); font: 700 1.5rem/1.2 "Space Mono", monospace; }
+	.song-details { min-width: 0; }
+	.song-details h3 { margin: 0; font-size: 1.4rem; font-weight: 400; }
+	.song-details p { margin: 0.3rem 0 0; color: var(--dim); }
+	.song-details .artist { color: var(--link); font: 700 0.75rem/1.5 "Space Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+	@media (max-width: 700px) { .introduction { padding-inline: 0; } .song-list li { padding-inline: 0.3rem; } }
+</style>

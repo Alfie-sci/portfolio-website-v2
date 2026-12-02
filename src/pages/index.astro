@@ -1,6 +1,6 @@
 ---
 // Edit this string whenever you redeploy; the date below is the build date.
-const status = "Making this website";
+const status = "Working on uni coursework";
 
 const built = new Date();
 const revised = built.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -15,7 +15,8 @@ import '../components/background.css';
 
 // Changelog: add new entries to the TOP. Dates are YYYY-MM-DD.
 const changelog = [
-	{ date: "2026-12-01", note: "Added a links page, and a sitemap page"},
+	{ date: "2026-12-02", note: "Modifications to prose, small tweaks to header bg colour, added media page"},
+	{ date: "2026-12-01", note: "Added a links page, and a sitemap"},
 	{ date: "2026-12-01", note: "Added a changelog, a blog link and a dithered background" },
 	{ date: "2026-12-01", note: "Completely redesigned website"}
 ];
@@ -47,7 +48,7 @@ const photos = [
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Alfie Ralls Homepage</title>
+	<title>Homepage | Alfie Ralls</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" />
@@ -62,14 +63,14 @@ const photos = [
 
 		<div class="about-row wide">
 		<section class="box" id="about">
-			<h2>About me</h2>
+			<h2>About</h2>
 			<div>
 				<p>Hello! I’m Alfie,
 					<br>I am a Computer Science student at Lancaster University and Engineering Manager at <a href="https://bailriggfm.co.uk"> 95.3 Bailrigg FM</a>.</p>
-				<p>95.3 Bailrigg FM is Lancaster's student radio station. It is here where I look after the servers and technical equipment that keep us on air. It's a lot of responsibility, often stressful and scary, but very rewarding.<br>
-					Over the summer I did a placement with Network Rail in the Engineering and Asset Management team in Scotland. I sat in on meetings and completed assignments, including one with contractors on an electrification project, which gave me a good view of how the UK's railways are managed, maintained and upgraded.<br>
-					Right now I'm working through second-year coursework. Enjoying messing with this website, Bailrigg FM and other projects on the side.
-
+				<p>Bailrigg FM is Lancaster's student radio station. It is here where I look after the servers and technical equipment that keep us on air. It's a lot of responsibility which is often stressful and can be like a full time job in terms of workload, but very very rewarding and really fun.<br>
+					This website is a hobby project of mine. It is subject to constant tweaks and alterations and always under construction. Please see the changelog below!<br>
+					This website is open source: you can view it's source code <a href="https://github.com/Alfie-sci/portfolio-website-v2"> here</a>. Feel free to open an issue or pull request if there's something you think needs changing.<br>
+					Thanks for visiting my website - I hope you enjoy having a look around :)
 				</p>
 			</div>
 		</section>
@@ -77,7 +78,7 @@ const photos = [
 			<h2>Photo</h2>
 			<div>
 				<img src={profileImage.src} alt="Me!"/>
-				<p>This is a dithered photo of me at Lancaster railway station watching a Class 390 Pendolino speed by</p>
+				<p>A photo of me at Lancaster railway station</p>
 			</div>
 		</section>
 		</div>
@@ -123,8 +124,9 @@ const photos = [
 			<h2>Projects</h2>
 			<div>
 				<ul class="list">
+					<li><b>This website</b>: this website is always a work in progress</li>
 					<li><b>RailGraph</b>: slowly but surely parsing the British railway network into a map view with a timeline slider</li>
-					<li><b>Bailrigg FM</b>: Engineering and managing.</li>
+					<li><b>Bailrigg FM</b>: engineering and managing.</li>
 					<li><b>Homelab</b>: an Optiplex and a Raspberry Pi doing server things for me!</li>
 				</ul>
 			</div>
@@ -148,6 +150,9 @@ const photos = [
 						<p>Motherboard - Daft Punk</p>
 					</div>
 					<div class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+				</div>
+				<div>
+					<p><a href="/media"> See more</a></p>
 				</div>
 			</section>
 		</div>
@@ -173,7 +178,13 @@ const photos = [
 						since it looks quite cool.</li>
 					<li><b>What is the background image?</b><br>
 						The background image is a photo I took of a rock on Carnedd Lwyd,
-						the summit you can see on the left belongs to Cyfrwy, with Cadair Idris behind.
+						the summit you can see on the left (on desktop) belongs to Cyfrwy, with Cadair Idris behind.
+					</li>
+					<li><b>What is the indie web?</b><br>
+						The indie web is a movement which focuses on decentralised, independently hosted personal websites
+						instead of using more centralised platforms such as social media websites to publish
+						data about yourself. Being hosted on Cloudflare pages, I do not consider this website to be part of
+						"the indie web", though aspire towards self-hosting one day.
 					</li>
 				</ul>
 			</div>
@@ -225,9 +236,9 @@ const photos = [
 		color-scheme: dark;
 		--bg: #000000; --dot: #222820; --panel: #1a1a1a; --ink: #e9e7e0; --dim: #b4b6a8;
 		--accent: #575757; --accent2: #333333;
-		--bar-a: #263a2a; --bar-b: #0c1c14; --shadow: #18251b;
-		--link: #b5d49a; --visited: #b5d49a; --glow: #b7c5a5; --hover: #fff;
-		--now-bg: #121a14; --shot-a: #829677; --shot-b: #151d16; --blue: #0059a6;
+		--bar-a: #263a2a; --bar-b: #222b25; --shadow: #18251b;
+		--link: #c5a77d; --visited: #c5a77d; --glow: #b7c5a5; --hover: #fff;
+		--now-bg: color-mix(in srgb, var(--link) 10%, var(--panel)); --shot-a: #829677; --shot-b: #151d16; --blue: #0059a6;
 		--black: #131313; --white: #ffffff; --yellow: #ffd100; --amber: #ffaa00;
 		--amber-dim: #cc8800; --green: #00ff00; --grey: #5a5a5a;
 
@@ -264,7 +275,9 @@ const photos = [
 	.list { margin: 0; padding: 0; list-style: none; }
 	.list li { margin: 0 0 0.7rem; padding-left: 1rem; position: relative; }
 	.list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
-	.list b { font-family: "Space Mono", monospace; color: var(--glow); }
+	.list b { font-family: "Space Mono", monospace; }
+	li b, li strong { color: var(--link); }
+	li a b, li a strong { color: inherit; }
 
 	.now { padding: 0.7rem 0.8rem; background: var(--now-bg); border: 1px dashed var(--accent2); font: 400 0.85rem/1.55 "Space Mono", monospace; }
 	.now p { margin: 0 0 0.5rem; } .now span { color: var(--dim); }
@@ -295,11 +308,11 @@ const photos = [
 	.shots figcaption { margin-top: 0.35rem; }
 	.shots img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 2; object-fit: cover; border: 2px solid var(--accent2); box-sizing: border-box; }
 
-	.log { margin: 0; padding: 0; list-style: none; max-height: 14rem; overflow-y: auto; font: 400 0.85rem/1.55 "Space Mono", monospace; scrollbar-color: var(--accent) var(--panel); }
+	.log { margin: 0; padding: 0; list-style: none; max-height: calc(7 * 1lh + 3rem); overflow-y: auto; font: 400 0.85rem/1.55 "Space Mono", monospace; scrollbar-color: var(--accent) var(--panel); }
 	.log:focus-visible { outline: 2px dashed var(--accent2); outline-offset: 4px; }
 	.log li { margin: 0 0 0.5rem; padding-left: 1rem; position: relative; }
 	.log li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
-	.log time { color: var(--glow); font-weight: 700; margin-right: 0.5rem; }
+	.log time { color: var(--link); font-weight: 700; margin-right: 0.5rem; }
 
 	.btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
 	.b88 { display: grid; place-items: center; width: 88px; height: 31px; box-sizing: border-box; border: 2px solid; border-color: #829677 #263a2a #263a2a #829677; font: 700 10px/1 "Space Mono", monospace; letter-spacing: 0.04em; text-decoration: none; }
@@ -401,12 +414,7 @@ const photos = [
 	@media (max-width: 700px) {
 		.grid, .about-row { grid-template-columns: minmax(0, 1fr); }
 		#portrait img { max-width: 18rem; }
-		.cis-board { font-size: 1rem; }
-		.cis-row { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); }
-		.cis-rank, .cis-time, .cis-plat, .cis-status { width: auto; }
-		.cis-rank, .cis-time, .cis-plat { margin-right: 0.6em; }
-		.cis-dest { grid-column: 1 / -1; grid-row: 2; padding-left: 0; }
-		.cis-status { grid-column: 4; grid-row: 1; }
+		#departure-board { display: none; }
 	}
 
 </style>

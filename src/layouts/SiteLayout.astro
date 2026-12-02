@@ -39,12 +39,14 @@ const { title, description } = Astro.props;
 	:root {
 		color-scheme: dark;
 		--bg: #000000; --panel: #1a1a1a; --ink: #e9e7e0; --dim: #b4b6a8;
-		--accent: #575757; --bar-b: #0c1c14; --link: #b5d49a;
-		--visited: #b5d49a; --glow: #b7c5a5; --hover: #fff;
+		--accent: #575757; --bar-b: #222b25; --link: #c5a77d;
+		--visited: #c5a77d; --glow: #b7c5a5; --hover: #fff;
 	}
 	body { margin: 0; background: var(--bg); position: relative; color: var(--ink); font: 1rem/1.65 "Literata", Georgia, serif; }
 	::selection { background: var(--accent); color: #fff; }
 	a { color: var(--link); } a:visited { color: var(--visited); } a:hover { color: var(--hover); }
+	li b, li strong { color: var(--link); }
+	li a b, li a strong { color: inherit; }
 	a:focus-visible { outline: 2px dashed var(--glow); outline-offset: 4px; }
 	.page { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 2rem; }
 	.box { background: var(--panel); border: 2px solid var(--accent); }
