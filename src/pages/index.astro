@@ -13,9 +13,12 @@ import profileImage from '../assets/me-dithered.png';
 import Navigation from '../components/Navigation.astro';
 import '../components/background.css';
 
+const panoramaImages = import.meta.glob<{ default: { src: string } }>('../assets/panorama.png', { eager: true });
+const panorama = Object.values(panoramaImages)[0]?.default;
+
 // Changelog: add new entries to the TOP. Dates are YYYY-MM-DD.
 const changelog = [
-	{ date: "2026-12-02", note: "Modifications to prose, small tweaks to header bg colour, added media page"},
+	{ date: "2026-12-02", note: "Modifications to prose, small tweaks to header bg colour, added media and meta pages"},
 	{ date: "2026-12-01", note: "Added a links page, and a sitemap"},
 	{ date: "2026-12-01", note: "Added a changelog, a blog link and a dithered background" },
 	{ date: "2026-12-01", note: "Completely redesigned website"}
@@ -66,8 +69,8 @@ const photos = [
 			<h2>About</h2>
 			<div>
 				<p>Hello! I’m Alfie,
-					<br>I am a Computer Science student at Lancaster University and Engineering Manager at <a href="https://bailriggfm.co.uk"> 95.3 Bailrigg FM</a>.</p>
-				<p>Bailrigg FM is Lancaster's student radio station. It is here where I look after the servers and technical equipment that keep us on air. It's a lot of responsibility which is often stressful and can be like a full time job in terms of workload, but very very rewarding and really fun.<br>
+					<br>I am a Computer Science student at Lancaster University and Engineering Manager at <a href="https://bailriggfm.co.uk"> 95.3 Bailrigg FM</a>.<br>
+					I also enjoy hiking and camping, British Railways, photography, and live music!
 					This website is a hobby project of mine. It is subject to constant tweaks and alterations and always under construction. Please see the changelog below!<br>
 					This website is open source: you can view it's source code <a href="https://github.com/Alfie-sci/portfolio-website-v2"> here</a>. Feel free to open an issue or pull request if there's something you think needs changing.<br>
 					Thanks for visiting my website - I hope you enjoy having a look around :)
@@ -132,6 +135,15 @@ const photos = [
 			</div>
 		</section>
 
+		{panorama && (
+			<section class="box wide" id="panorama">
+				<h2>Panorama</h2>
+				<div>
+					<img src={panorama.src} alt="Panoramic photograph" loading="lazy" />
+				</div>
+			</section>
+		)}
+
 		<div class="now-column">
 			<section class="box" id="now">
 				<h2>Right now</h2>
@@ -150,9 +162,6 @@ const photos = [
 						<p>Motherboard - Daft Punk</p>
 					</div>
 					<div class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-				</div>
-				<div>
-					<p><a href="/media"> See more</a></p>
 				</div>
 			</section>
 		</div>
@@ -267,6 +276,7 @@ const photos = [
 	.about-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 	#portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 	#portrait p { margin-top: 0.8rem; }
+	#panorama img { display: block; width: 100%; height: auto; }
 	.box { min-width: 0; background: var(--panel); border: 2px solid var(--accent); overflow-wrap: anywhere; }
 	.box h2 { margin: 0; padding: 0.3rem 0.7rem; background: var(--bar-b); border-bottom: 2px solid var(--accent); font: 700 0.8rem "Space Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #e8e8e8; }
 	.box > div { padding: 0.8rem 0.9rem; }
