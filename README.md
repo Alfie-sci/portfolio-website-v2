@@ -1,8 +1,8 @@
 # My website
 The repo for my website - currently very much under construction.  
-This website is themed after British Rail in the 1980s - it is v2 because I had another website before this, themed like a blueprint.
+This website is themed after many on the indie web - it is v2 because I had another website before this, themed like a blueprint.
 
-Please don't expect excellent programming practise - I am learning HTML and CSS by doing this so it's more of a learning project.
+Please don't expect excellent programming practise - I am learning HTML and CSS by doing this so it's more of a learning project. It doesn't use JavaScript because I thought it would be cool when first making my website - and it stuck!
 
 Hosted at https://alfieralls.com/
 ## Hosting
