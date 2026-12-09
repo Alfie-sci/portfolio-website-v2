@@ -1,6 +1,9 @@
 ---
-// Edit this string whenever you redeploy; the date below is the build date.
-const status = "Working on uni coursework";
+// Add new statuses to the TOP. Dates are YYYY-MM-DD; leave blank if unknown.
+const statuses = [
+	{ date: "2026-12-09", note: "Almost done with coursework..." },
+	{ date: "2026-12-01", note: "Working on uni coursework" },
+];
 
 const built = new Date();
 const revised = built.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -149,8 +152,11 @@ const photos = [
 				<h2>Right now</h2>
 				<div>
 					<div class="now">
-						<p>&gt; {status}</p>
-						<p><span>&gt; {revised}</span> <span class="caret" aria-hidden="true"></span></p>
+						<ul class="log" tabindex="0" aria-label="Status history, newest first">
+							{statuses.map((status) => (
+								<li>{status.date && <time datetime={status.date}>{fmt(status.date)}</time>} {status.note}</li>
+							))}
+						</ul>
 					</div>
 				</div>
 			</section>
@@ -322,6 +328,7 @@ const photos = [
 	.log:focus-visible { outline: 2px dashed var(--accent2); outline-offset: 4px; }
 	.log li { margin: 0 0 0.5rem; padding-left: 1rem; position: relative; }
 	.log li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
+	#now .log li::before { color: var(--link); }
 	.log time { color: var(--link); font-weight: 700; margin-right: 0.5rem; }
 
 	.btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
