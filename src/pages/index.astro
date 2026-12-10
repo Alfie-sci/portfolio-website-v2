@@ -1,6 +1,8 @@
 ---
 // Add new statuses to the TOP. Dates are YYYY-MM-DD; leave blank if unknown.
 const statuses = [
+	{ date: "2026-12-10", note: "Merry christmas!"},
+	{ date: "2026-12-10", note: "Coursework is done!"},
 	{ date: "2026-12-09", note: "Almost done with coursework..." },
 	{ date: "2026-12-01", note: "Working on uni coursework" },
 ];
@@ -10,7 +12,6 @@ const revised = built.toLocaleDateString("en-GB", { day: "numeric", month: "shor
 const revisedISO = built.toISOString().slice(0, 10);
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-// Dithered background: drop your image in src/assets/ and change this one filename.
 import bgImage from '../assets/bg-dithered.png';
 import profileImage from '../assets/me-dithered.png';
 import Navigation from '../components/Navigation.astro';
@@ -130,7 +131,7 @@ const photos = [
 			<h2>Projects</h2>
 			<div>
 				<ul class="list">
-					<li><b>This website</b>: this website is always a work in progress</li>
+					<li><b>This website</b>: constantly working on the website you're looking at now! Currently going in a more indie web direction.</li>
 					<li><b>RailGraph</b>: slowly but surely parsing the British railway network into a map view with a timeline slider</li>
 					<li><b>Bailrigg FM</b>: engineering and managing.</li>
 					<li><b>Homelab</b>: an Optiplex and a Raspberry Pi doing server things for me!</li>
